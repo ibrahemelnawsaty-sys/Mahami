@@ -33,6 +33,7 @@ Mahami/
 ├── Packages/MahamiCore/        منطق التطبيق بلا أي اعتماد على واجهة
 │   ├── Sources/MahamiCore/     النماذج، التخزين، TaskListViewModel
 │   └── Tests/MahamiCoreTests/  اختبارات الوحدة (Swift Testing)
+├── codemagic.yaml              بديل لـ GitHub Actions: التشغيل على المحاكي
 └── .github/
     ├── workflows/ci.yml        الاختبارات، بناء iOS، والتشغيل على المحاكي
     └── scripts/                سكربت المحاكي وبيانات العيّنة للصور
@@ -103,6 +104,17 @@ simbox dev test ./Mahami/Packages/MahamiCore --device iphone18 --xctest
 brew install xtool-org/tap/xtool
 bash .github/scripts/simulator-screenshots.sh
 ```
+
+### بديل: Codemagic
+
+إن لم يعمل GitHub Actions (مثلاً بسبب الفوترة في المستودعات الخاصة) فملف
+`codemagic.yaml` ينفّذ الخطوات نفسها على جهاز Mac مستضاف. الحساب الشخصي
+يمنح 500 دقيقة macOS مجانية شهرياً. لا يبدأ البناء تلقائياً، بل تشغّله بنفسك:
+
+1. سجّل الدخول في [codemagic.io](https://codemagic.io) بحساب GitHub.
+2. **Add application** ← GitHub ← ثبّت تطبيق Codemagic على المستودع ← اختر `Mahami`.
+3. اختر الفرع `main` ثم **Start new build** وحدد الـ workflow `mahami-simulator`.
+4. بعد انتهاء البناء نزّل صور الشاشات و`Mahami-simulator.zip` من قسم Artifacts.
 
 ## التخصيص
 

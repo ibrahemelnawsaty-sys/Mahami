@@ -1,0 +1,40 @@
+# Codemagic CI: builds Mahami for the iOS Simulator on a hosted Mac, runs it,
+# and saves screenshots. It does the same job as the "simulator" job in
+# .github/workflows/ci.yml, for when GitHub Actions is not an option.
+#
+# Personal Codemagic accounts get 500 free macOS (M2) minutes a month, so this
+# workflow has no automatic trigger: start it from the Codemagic UI. To build on
+# every push to main instead, add under this workflow:
+#
+#   triggering:
+#     events:
+#       - push
+#     branch_patterns:
+#       - pattern: main
+#         include: true
+#         source: true
+workflows:
+  mahami-simulator:
+    name: Mahami on the iOS Simulator
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: latest
+    scripts:
+      - name: Show toolchain
+        script: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes
+      - name: Install xtool
+        script: brew install xtool-org/tap/xtool
+      - name: Build, launch and take screenshots
+        script: bash .github/scripts/simulator-screenshots.sh screenshots
+      - name: Package the simulator build
+        script: ditto -c -k --keepParent xtool/Mahami.app Mahami-simulator.zip
+      # Last, so a failing test does not stop the screenshots above.
+      - name: Run MahamiCore tests
+        script: swift test --package-path Packages/MahamiCore
+    artifacts:
+      - screenshots/*.png
+      - Mahami-simulator.zip
