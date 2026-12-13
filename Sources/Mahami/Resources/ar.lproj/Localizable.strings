@@ -1,0 +1,90 @@
+/* Tabs */
+"tab.tasks" = "المهام";
+"tab.overview" = "نظرة عامة";
+"tab.settings" = "الإعدادات";
+
+/* Task list */
+"tasks.title" = "مهامي";
+"tasks.search.prompt" = "ابحث في المهام";
+"tasks.empty.title" = "لا توجد مهام بعد";
+"tasks.empty.message" = "أضف مهمتك الأولى لتبدأ.";
+"tasks.noMatch.title" = "لا شيء لعرضه";
+"tasks.noMatch.message" = "جرّب تصفية أو بحثاً مختلفاً.";
+"tasks.clearCompleted.title" = "حذف المهام المنجزة؟";
+"tasks.clearCompleted.message" = "ستُحذف المهام المنجزة نهائياً.";
+
+/* Filters */
+"filter.label" = "التصفية";
+"filter.all" = "الكل";
+"filter.active" = "قيد التنفيذ";
+"filter.completed" = "منجزة";
+
+/* Summary card */
+"summary.progress %lld %lld" = "أُنجز %1$lld من %2$lld";
+"summary.status.empty" = "لا توجد مهام مخططة بعد";
+"summary.status.overdue %lld" = "مهام متأخرة: %lld";
+"summary.status.dueToday %lld" = "مهام مستحقة اليوم: %lld";
+"summary.status.allDone" = "أنجزت كل شيء. أحسنت!";
+"summary.status.onTrack" = "أنت على المسار الصحيح";
+
+/* Priorities */
+"priority.low" = "منخفضة";
+"priority.medium" = "متوسطة";
+"priority.high" = "عالية";
+
+/* Actions */
+"action.addTask" = "إضافة مهمة";
+"action.more" = "المزيد";
+"action.clearCompleted" = "حذف المنجزة";
+"action.delete" = "حذف";
+"action.markDone" = "تحديد كمنجزة";
+"action.markActive" = "تحديد كغير منجزة";
+"action.cancel" = "إلغاء";
+"action.save" = "حفظ";
+"action.ok" = "موافق";
+
+/* Task row accessibility */
+"task.edit.hint" = "يفتح المهمة للتعديل";
+"task.due.accessibility" = "تاريخ الاستحقاق";
+"task.overdue.accessibility" = "متأخرة، كان موعدها";
+"progress.accessibilityLabel" = "نسبة الإنجاز";
+
+/* Editor */
+"editor.new.title" = "مهمة جديدة";
+"editor.edit.title" = "تعديل المهمة";
+"editor.title.placeholder" = "العنوان";
+"editor.notes.placeholder" = "ملاحظات";
+"editor.priority" = "الأولوية";
+"editor.dueDate.toggle" = "تاريخ الاستحقاق";
+"editor.dueDate" = "التاريخ";
+
+/* Overview */
+"overview.title" = "نظرة عامة";
+"overview.progress.title" = "الإنجاز الكلي";
+"overview.stat.active" = "قيد التنفيذ";
+"overview.stat.completed" = "منجزة";
+"overview.stat.dueToday" = "مستحقة اليوم";
+"overview.stat.overdue" = "متأخرة";
+"overview.priority.title" = "المهام غير المنجزة حسب الأولوية";
+
+/* Settings */
+"settings.title" = "الإعدادات";
+"settings.section.display" = "العرض";
+"settings.appearance" = "المظهر";
+"settings.appearance.system" = "حسب النظام";
+"settings.appearance.light" = "فاتح";
+"settings.appearance.dark" = "داكن";
+"settings.language" = "اللغة";
+"settings.language.system" = "حسب النظام";
+"settings.language.footer" = "خيار «حسب النظام» يتبع لغة الآيفون.";
+"settings.section.data" = "البيانات";
+"settings.deleteAll" = "حذف كل المهام";
+"settings.deleteAll.title" = "حذف كل المهام؟";
+"settings.deleteAll.message" = "ستُحذف جميع المهام نهائياً.";
+"settings.section.about" = "حول التطبيق";
+"settings.version" = "الإصدار";
+
+/* Errors */
+"error.title" = "حدث خطأ";
+"error.load.message" = "تعذّرت قراءة مهامك المحفوظة. حُفظ الملف جانباً كنسخة احتياطية، ويمكنك متابعة استخدام التطبيق.";
+"error.save.message" = "تعذّر حفظ آخر تغيير. تحقق من المساحة المتاحة على الآيفون ثم حاول مجدداً.";

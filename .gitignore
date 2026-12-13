@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+/Packages/*/.build/
+xcuserdata/
+DerivedData/
+.swiftpm/
+.netrc
+
+# xtool build output
+/xtool
+
+# Output of .github/scripts/simulator-screenshots.sh
+/screenshots
+/Mahami-simulator.zip

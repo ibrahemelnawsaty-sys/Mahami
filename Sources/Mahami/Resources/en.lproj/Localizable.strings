@@ -1,0 +1,90 @@
+/* Tabs */
+"tab.tasks" = "Tasks";
+"tab.overview" = "Overview";
+"tab.settings" = "Settings";
+
+/* Task list */
+"tasks.title" = "My Tasks";
+"tasks.search.prompt" = "Search tasks";
+"tasks.empty.title" = "No tasks yet";
+"tasks.empty.message" = "Add your first task to get started.";
+"tasks.noMatch.title" = "Nothing to show";
+"tasks.noMatch.message" = "Try a different filter or search.";
+"tasks.clearCompleted.title" = "Delete completed tasks?";
+"tasks.clearCompleted.message" = "Completed tasks will be removed permanently.";
+
+/* Filters */
+"filter.label" = "Filter";
+"filter.all" = "All";
+"filter.active" = "Active";
+"filter.completed" = "Done";
+
+/* Summary card */
+"summary.progress %lld %lld" = "%1$lld of %2$lld done";
+"summary.status.empty" = "Nothing planned yet";
+"summary.status.overdue %lld" = "%lld overdue";
+"summary.status.dueToday %lld" = "%lld due today";
+"summary.status.allDone" = "All done. Nice work!";
+"summary.status.onTrack" = "You're on track";
+
+/* Priorities */
+"priority.low" = "Low";
+"priority.medium" = "Medium";
+"priority.high" = "High";
+
+/* Actions */
+"action.addTask" = "Add Task";
+"action.more" = "More";
+"action.clearCompleted" = "Delete Completed";
+"action.delete" = "Delete";
+"action.markDone" = "Mark as Done";
+"action.markActive" = "Mark as Not Done";
+"action.cancel" = "Cancel";
+"action.save" = "Save";
+"action.ok" = "OK";
+
+/* Task row accessibility */
+"task.edit.hint" = "Opens the task for editing";
+"task.due.accessibility" = "Due";
+"task.overdue.accessibility" = "Overdue, was due";
+"progress.accessibilityLabel" = "Progress";
+
+/* Editor */
+"editor.new.title" = "New Task";
+"editor.edit.title" = "Edit Task";
+"editor.title.placeholder" = "Title";
+"editor.notes.placeholder" = "Notes";
+"editor.priority" = "Priority";
+"editor.dueDate.toggle" = "Due Date";
+"editor.dueDate" = "Date";
+
+/* Overview */
+"overview.title" = "Overview";
+"overview.progress.title" = "Overall Progress";
+"overview.stat.active" = "Active";
+"overview.stat.completed" = "Done";
+"overview.stat.dueToday" = "Due Today";
+"overview.stat.overdue" = "Overdue";
+"overview.priority.title" = "Active Tasks by Priority";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.section.display" = "Display";
+"settings.appearance" = "Appearance";
+"settings.appearance.system" = "System";
+"settings.appearance.light" = "Light";
+"settings.appearance.dark" = "Dark";
+"settings.language" = "Language";
+"settings.language.system" = "System";
+"settings.language.footer" = "System follows your iPhone's language.";
+"settings.section.data" = "Data";
+"settings.deleteAll" = "Delete All Tasks";
+"settings.deleteAll.title" = "Delete all tasks?";
+"settings.deleteAll.message" = "Every task will be removed permanently.";
+"settings.section.about" = "About";
+"settings.version" = "Version";
+
+/* Errors */
+"error.title" = "Something Went Wrong";
+"error.load.message" = "Your saved tasks couldn't be read. The file was kept aside as a backup, and you can keep using the app.";
+"error.save.message" = "Your latest change couldn't be saved. Check the free space on your iPhone and try again.";
