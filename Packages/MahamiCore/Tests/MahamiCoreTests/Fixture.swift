@@ -44,14 +44,47 @@ enum Fixture {
     }
 }
 
+/// A clock the test can move, safe to read from the view model's `@Sendable` closure.
+final class MutableClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: Date
+
+    init(_ date: Date) {
+        current = date
+    }
+
+    var date: Date {
+        get { lock.withLock { current } }
+        set { lock.withLock { current = newValue } }
+    }
+}
+
+/// A store whose file cannot be read, and which counts how often it is written.
+actor UnreadableTaskStore: TaskStore {
+    struct Failure: Error {}
+
+    private(set) var saveCount = 0
+
+    func load() throws -> [TaskItem] {
+        throw Failure()
+    }
+
+    func save(_ tasks: [TaskItem]) {
+        saveCount += 1
+    }
+}
+
 /// A store that fails on demand, for exercising error handling.
 struct FailingTaskStore: TaskStore {
     struct Failure: Error {}
 
     var failsOnLoad = false
+    /// Fails the way `FileTaskStore` does after setting an unreadable file aside.
+    var reportsCorruptionOnLoad = false
     var failsOnSave = false
 
     func load() async throws -> [TaskItem] {
+        if reportsCorruptionOnLoad { throw TaskStoreError.corruptedData }
         if failsOnLoad { throw Failure() }
         return []
     }

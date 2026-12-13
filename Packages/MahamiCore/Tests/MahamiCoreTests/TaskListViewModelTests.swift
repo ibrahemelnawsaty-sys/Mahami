@@ -43,12 +43,48 @@ struct TaskListViewModelTests {
         #expect(viewModel.persistenceFailure == .load)
     }
 
+    @Test("After a failed load every edit is refused, so saved data cannot be overwritten")
+    func editsRefusedAfterFailedLoad() async {
+        let store = UnreadableTaskStore()
+        let viewModel = makeViewModel(store: store)
+
+        // Edits are refused before the first load, too.
+        #expect(!viewModel.canEdit)
+        #expect(!viewModel.add(Fixture.draft("Too early")))
+
+        await viewModel.load()
+
+        #expect(viewModel.loadState == .failed)
+        #expect(!viewModel.canEdit)
+        #expect(!viewModel.add(Fixture.draft("Would overwrite")))
+        await viewModel.waitForPendingSave()
+
+        #expect(viewModel.tasks.isEmpty)
+        #expect(viewModel.persistenceFailure == .load)
+        let saveCount = await store.saveCount
+        #expect(saveCount == 0)
+    }
+
+    @Test("An unreadable file that was set aside starts an empty, editable list")
+    func corruptedFileStartsEmpty() async {
+        let viewModel = makeViewModel(store: FailingTaskStore(reportsCorruptionOnLoad: true))
+
+        await viewModel.load()
+
+        #expect(viewModel.loadState == .loaded)
+        #expect(viewModel.canEdit)
+        #expect(viewModel.tasks.isEmpty)
+        #expect(viewModel.persistenceFailure == .corrupted)
+        #expect(viewModel.add(Fixture.draft("First task after recovery")))
+    }
+
     // MARK: - Editing
 
     @Test("Adding a task shows it and saves it")
     func add() async {
         let store = InMemoryTaskStore()
         let viewModel = makeViewModel(store: store)
+        await viewModel.load()
 
         let added = viewModel.add(Fixture.draft("  Pay rent  ", priority: .high))
         await viewModel.waitForPendingSave()
@@ -66,6 +102,7 @@ struct TaskListViewModelTests {
     func addInvalid() async {
         let store = InMemoryTaskStore()
         let viewModel = makeViewModel(store: store)
+        await viewModel.load()
 
         let added = viewModel.add(Fixture.draft("   "))
         await viewModel.waitForPendingSave()
@@ -236,6 +273,33 @@ struct TaskListViewModelTests {
         #expect(viewModel.statistics.completionRate == 0.5)
         #expect(viewModel.isOverdue(tasks[0]))
         #expect(!viewModel.isOverdue(tasks[1]))
+    }
+
+    @Test("Overdue is judged again only when the reference date is refreshed")
+    func referenceDateRefresh() async {
+        let clock = MutableClock(Fixture.now)
+        let dueToday = Fixture.task("Due today", dueInDays: 0)
+        let viewModel = TaskListViewModel(
+            store: InMemoryTaskStore(tasks: [dueToday]),
+            calendar: Fixture.calendar,
+            now: { clock.date }
+        )
+        await viewModel.load()
+
+        #expect(viewModel.statistics.dueToday == 1)
+        #expect(viewModel.statistics.overdue == 0)
+        #expect(!viewModel.isOverdue(dueToday))
+
+        // The next day arrives, but nothing has asked the view model to look.
+        clock.date = Fixture.day(1).addingTimeInterval(3600)
+        #expect(viewModel.statistics.overdue == 0)
+        #expect(!viewModel.isOverdue(dueToday))
+
+        viewModel.refreshReferenceDate()
+
+        #expect(viewModel.statistics.dueToday == 0)
+        #expect(viewModel.statistics.overdue == 1)
+        #expect(viewModel.isOverdue(dueToday))
     }
 
     // MARK: - Saving

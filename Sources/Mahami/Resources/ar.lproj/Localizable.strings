@@ -10,6 +10,8 @@
 "tasks.empty.message" = "أضف مهمتك الأولى لتبدأ.";
 "tasks.noMatch.title" = "لا شيء لعرضه";
 "tasks.noMatch.message" = "جرّب تصفية أو بحثاً مختلفاً.";
+"tasks.loadFailed.title" = "تعذّر تحميل مهامك";
+"tasks.loadFailed.message" = "لم يتغيّر شيء. حاول تحميلها مرة أخرى.";
 "tasks.clearCompleted.title" = "حذف المهام المنجزة؟";
 "tasks.clearCompleted.message" = "ستُحذف المهام المنجزة نهائياً.";
 
@@ -42,6 +44,7 @@
 "action.cancel" = "إلغاء";
 "action.save" = "حفظ";
 "action.ok" = "موافق";
+"action.retry" = "حاول مجدداً";
 
 /* Task row accessibility */
 "task.edit.hint" = "يفتح المهمة للتعديل";
@@ -86,5 +89,6 @@
 
 /* Errors */
 "error.title" = "حدث خطأ";
-"error.load.message" = "تعذّرت قراءة مهامك المحفوظة. حُفظ الملف جانباً كنسخة احتياطية، ويمكنك متابعة استخدام التطبيق.";
+"error.load.message" = "تعذّرت قراءة مهامك المحفوظة. لم يتغيّر شيء، والتعديل متوقف حتى يتم تحميلها.";
+"error.corrupted.message" = "تعذّرت قراءة مهامك المحفوظة. حُفظ الملف جانباً كنسخة احتياطية، ويمكنك متابعة استخدام التطبيق.";
 "error.save.message" = "تعذّر حفظ آخر تغيير. تحقق من المساحة المتاحة على الآيفون ثم حاول مجدداً.";

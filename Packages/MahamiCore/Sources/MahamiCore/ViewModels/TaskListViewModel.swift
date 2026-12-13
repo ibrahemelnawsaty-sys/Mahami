@@ -17,12 +17,21 @@ public final class TaskListViewModel {
     }
 
     public enum PersistenceFailure: Equatable, Sendable {
+        /// The saved tasks could not be read. The file was left untouched, so
+        /// editing stays off until a later load succeeds.
         case load
+        /// The saved file was unreadable and has been set aside. The list
+        /// starts empty and editing is allowed.
+        case corrupted
         case save
     }
 
     public private(set) var tasks: [TaskItem] = []
     public private(set) var loadState: LoadState = .idle
+    /// The moment the screens treat as "now" when judging what is overdue or
+    /// due today. It moves only when `refreshReferenceDate()` runs, which is
+    /// what makes views that read it redraw after midnight.
+    public private(set) var referenceDate: Date
     public var filter: TaskFilter = .all
     public var searchText: String = ""
     /// Set when loading or saving fails. The UI reports it once, then clears it.
@@ -41,6 +50,7 @@ public final class TaskListViewModel {
         self.store = store
         self.calendar = calendar
         self.now = now
+        self.referenceDate = now()
     }
 
     // MARK: - Reading
@@ -48,6 +58,12 @@ public final class TaskListViewModel {
     /// True once the first load has finished, whether or not it succeeded.
     public var isReady: Bool {
         loadState == .loaded || loadState == .failed
+    }
+
+    /// Whether tasks can be changed. Edits are refused until the saved tasks
+    /// have loaded, so a list that failed to load can never overwrite them.
+    public var canEdit: Bool {
+        loadState == .loaded
     }
 
     /// The tasks matching the current filter and search text, in display order.
@@ -60,11 +76,17 @@ public final class TaskListViewModel {
     }
 
     public var statistics: TaskStatistics {
-        TaskStatistics(tasks: tasks, now: now(), calendar: calendar)
+        TaskStatistics(tasks: tasks, now: referenceDate, calendar: calendar)
     }
 
     public func isOverdue(_ task: TaskItem) -> Bool {
-        task.isOverdue(at: now(), calendar: calendar)
+        task.isOverdue(at: referenceDate, calendar: calendar)
+    }
+
+    /// Moves the reference date to the current time. Call it when the app
+    /// returns to the foreground and when the calendar day changes.
+    public func refreshReferenceDate() {
+        referenceDate = now()
     }
 
     /// A blank draft whose date picker starts on today.
@@ -85,10 +107,19 @@ public final class TaskListViewModel {
         do {
             tasks = try await store.load()
             loadState = .loaded
+        } catch TaskStoreError.corruptedData {
+            // The store has already set the unreadable file aside, so starting
+            // with an empty list cannot overwrite anything recoverable.
+            tasks = []
+            loadState = .loaded
+            persistenceFailure = .corrupted
         } catch {
+            // The file may be fine (a read error, a locked file). Leave it
+            // alone and refuse edits until a later load succeeds.
             loadState = .failed
             persistenceFailure = .load
         }
+        refreshReferenceDate()
     }
 
     // MARK: - Editing
@@ -97,7 +128,7 @@ public final class TaskListViewModel {
     /// is not valid.
     @discardableResult
     public func add(_ draft: TaskDraft) -> Bool {
-        guard draft.isValid else { return false }
+        guard canEdit, draft.isValid else { return false }
         tasks.append(draft.makeTask(now: now(), calendar: calendar))
         persist()
         return true
@@ -107,7 +138,7 @@ public final class TaskListViewModel {
     /// nothing, if the draft is not valid or the task no longer exists.
     @discardableResult
     public func update(_ id: TaskItem.ID, with draft: TaskDraft) -> Bool {
-        guard draft.isValid, let index = tasks.firstIndex(where: { $0.id == id }) else {
+        guard canEdit, draft.isValid, let index = tasks.firstIndex(where: { $0.id == id }) else {
             return false
         }
         var task = tasks[index]
@@ -118,7 +149,7 @@ public final class TaskListViewModel {
     }
 
     public func toggleCompletion(of id: TaskItem.ID) {
-        guard let index = tasks.firstIndex(where: { $0.id == id }) else { return }
+        guard canEdit, let index = tasks.firstIndex(where: { $0.id == id }) else { return }
         var task = tasks[index]
         task.setCompleted(!task.isCompleted, at: now())
         tasks[index] = task
@@ -126,19 +157,19 @@ public final class TaskListViewModel {
     }
 
     public func delete(_ id: TaskItem.ID) {
-        guard let index = tasks.firstIndex(where: { $0.id == id }) else { return }
+        guard canEdit, let index = tasks.firstIndex(where: { $0.id == id }) else { return }
         tasks.remove(at: index)
         persist()
     }
 
     public func clearCompleted() {
-        guard tasks.contains(where: \.isCompleted) else { return }
+        guard canEdit, tasks.contains(where: \.isCompleted) else { return }
         tasks.removeAll(where: \.isCompleted)
         persist()
     }
 
     public func deleteAll() {
-        guard !tasks.isEmpty else { return }
+        guard canEdit, !tasks.isEmpty else { return }
         tasks.removeAll()
         persist()
     }

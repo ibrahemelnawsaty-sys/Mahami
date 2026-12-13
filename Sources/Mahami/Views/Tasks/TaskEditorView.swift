@@ -6,7 +6,9 @@ struct TaskEditorView: View {
     let isNew: Bool
     let onSave: (TaskDraft) -> Void
 
-    private let initialDraft: TaskDraft
+    /// What the form started with, kept in state so a redraw of the screen
+    /// behind the sheet cannot replace it and make an untouched form look edited.
+    @State private var initialDraft: TaskDraft
     @State private var draft: TaskDraft
     @FocusState private var isTitleFocused: Bool
     @Environment(\.dismiss) private var dismiss
@@ -14,7 +16,7 @@ struct TaskEditorView: View {
     init(draft: TaskDraft, isNew: Bool, onSave: @escaping (TaskDraft) -> Void) {
         self.isNew = isNew
         self.onSave = onSave
-        self.initialDraft = draft
+        _initialDraft = State(initialValue: draft)
         _draft = State(initialValue: draft)
     }
 

@@ -37,6 +37,8 @@ struct TaskListView: View {
                 Section {
                     if !viewModel.isReady {
                         loadingRow
+                    } else if viewModel.loadState == .failed {
+                        loadFailedState
                     } else if tasks.isEmpty {
                         emptyState
                     } else {
@@ -125,6 +127,26 @@ struct TaskListView: View {
         }
     }
 
+    private var loadFailedState: some View {
+        ContentUnavailableView {
+            Label {
+                Text(loc: "tasks.loadFailed.title")
+            } icon: {
+                Image(systemName: "exclamationmark.triangle")
+            }
+        } description: {
+            Text(loc: "tasks.loadFailed.message")
+        } actions: {
+            Button {
+                Task { await viewModel.load() }
+            } label: {
+                Text(loc: "action.retry")
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .listRowBackground(Color.clear)
+    }
+
     @ViewBuilder
     private var emptyState: some View {
         if viewModel.tasks.isEmpty {
@@ -194,7 +216,7 @@ struct TaskListView: View {
                     Image(systemName: "plus")
                 }
             }
-            .disabled(!viewModel.isReady)
+            .disabled(!viewModel.canEdit)
         }
     }
 

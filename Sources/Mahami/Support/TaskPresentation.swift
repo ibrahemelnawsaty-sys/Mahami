@@ -56,6 +56,8 @@ extension TaskListViewModel.PersistenceFailure {
         switch self {
         case .load:
             return "error.load.message"
+        case .corrupted:
+            return "error.corrupted.message"
         case .save:
             return "error.save.message"
         }

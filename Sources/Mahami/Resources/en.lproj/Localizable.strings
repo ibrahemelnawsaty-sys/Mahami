@@ -10,6 +10,8 @@
 "tasks.empty.message" = "Add your first task to get started.";
 "tasks.noMatch.title" = "Nothing to show";
 "tasks.noMatch.message" = "Try a different filter or search.";
+"tasks.loadFailed.title" = "Couldn't Load Your Tasks";
+"tasks.loadFailed.message" = "Nothing was changed. Try again to load them.";
 "tasks.clearCompleted.title" = "Delete completed tasks?";
 "tasks.clearCompleted.message" = "Completed tasks will be removed permanently.";
 
@@ -42,6 +44,7 @@
 "action.cancel" = "Cancel";
 "action.save" = "Save";
 "action.ok" = "OK";
+"action.retry" = "Try Again";
 
 /* Task row accessibility */
 "task.edit.hint" = "Opens the task for editing";
@@ -86,5 +89,6 @@
 
 /* Errors */
 "error.title" = "Something Went Wrong";
-"error.load.message" = "Your saved tasks couldn't be read. The file was kept aside as a backup, and you can keep using the app.";
+"error.load.message" = "Your saved tasks couldn't be read. Nothing was changed, and editing is paused until they load.";
+"error.corrupted.message" = "Your saved tasks couldn't be read. The file was kept aside as a backup, and you can keep using the app.";
 "error.save.message" = "Your latest change couldn't be saved. Check the free space on your iPhone and try again.";

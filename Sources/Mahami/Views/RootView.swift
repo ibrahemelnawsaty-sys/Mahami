@@ -9,6 +9,7 @@ struct RootView: View {
     @AppStorage(SettingsKey.appearance) private var appearance: AppAppearance = .system
     @AppStorage(SettingsKey.language) private var language: AppLanguage = .system
     @AppStorage(SettingsKey.selectedTab) private var selectedTab: AppTab = .tasks
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -45,6 +46,16 @@ struct RootView: View {
         .tint(Theme.accent)
         .task {
             await viewModel.load()
+        }
+        // Overdue and due-today depend on the date, so judge them again when
+        // the app returns to the foreground and when midnight passes.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                viewModel.refreshReferenceDate()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            viewModel.refreshReferenceDate()
         }
         .alert(
             Text(loc: "error.title"),
